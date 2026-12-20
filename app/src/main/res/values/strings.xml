@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="cd_history">Calculation history</string>
+    <string name="cd_close_history">Close history</string>
+    <string name="cd_clear_history">Clear history</string>
+    <string name="cd_backspace">Backspace</string>
+    <string name="cd_clear">Clear</string>
+    <string name="cd_parentheses">Parentheses</string>
+    <string name="cd_percent">Percent</string>
+    <string name="cd_divide">Divide</string>
+    <string name="cd_multiply">Multiply</string>
+    <string name="cd_subtract">Subtract</string>
+    <string name="cd_add">Add</string>
+    <string name="cd_equals">Equals</string>
+    <string name="cd_decimal">Decimal point</string>
+    <string name="cd_team_op">Team operation</string>
+    <string name="cd_unteam_op">un-Team operation</string>
+    <string name="cd_formula_hint">Toggle formulas</string>
+    <string name="label_history_title">History</string>
+    <string name="label_history_empty">No calculations yet</string>
+    <string name="label_history_empty_sub">Results appear here after pressing equals</string>
+    <string name="label_clear_all">Clear all</string>
+    <string name="label_error">Error</string>
+    <string name="label_team_btn">∥ Team</string>
+    <string name="label_unteam_btn">∖ un-Team</string>
+    <string name="label_formulas_toggle">f(x)</string>
+    <string name="label_formula_team">a∥b = (a×b)/(a+b)</string>
+    <string name="label_formula_unteam">a∖b = (a×b)/(a−b)</string>
+</resources>

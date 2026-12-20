@@ -1,0 +1,6 @@
+{
+  "name": "Calculator",
+  "description": "A sleek Material Design 3 dark calculator with live preview, clean history, and full expression support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
