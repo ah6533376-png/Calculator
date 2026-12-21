@@ -47,6 +47,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.CalcAccentPulse
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -76,6 +78,30 @@ fun CalculatorKeyButton(
     // Subtle visual pulse ring fired when a secret 500ms long-press activates
     val pulseProgress = remember { Animatable(0f) }
     val pulseAlpha = remember { Animatable(0f) }
+    var pulseJob by remember { mutableStateOf<Job?>(null) }
+
+    val triggerPulse: () -> Unit = {
+        pulseJob?.cancel()
+        pulseJob = scope.launch {
+            pulseProgress.snapTo(0.15f)
+            pulseAlpha.snapTo(0.85f)
+            coroutineScope {
+                launch {
+                    pulseProgress.animateTo(
+                        targetValue = 1.15f,
+                        animationSpec = tween(durationMillis = 380)
+                    )
+                }
+                launch {
+                    pulseAlpha.animateTo(
+                        targetValue = 0f,
+                        animationSpec = tween(durationMillis = 380)
+                    )
+                }
+            }
+            pulseAlpha.snapTo(0f)
+        }
+    }
 
     val cornerRadius: Dp by animateDpAsState(
         targetValue = when {
@@ -122,20 +148,7 @@ fun CalculatorKeyButton(
                 if (currentOnLongClick != null) {
                     onLongClick {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        scope.launch {
-                            pulseProgress.snapTo(0.15f)
-                            pulseAlpha.snapTo(0.85f)
-                            launch {
-                                pulseProgress.animateTo(
-                                    targetValue = 1.15f,
-                                    animationSpec = tween(durationMillis = 420)
-                                )
-                            }
-                            pulseAlpha.animateTo(
-                                targetValue = 0f,
-                                animationSpec = tween(durationMillis = 420)
-                            )
-                        }
+                        triggerPulse()
                         currentOnLongClick?.invoke()
                         true
                     }
@@ -154,21 +167,7 @@ fun CalculatorKeyButton(
                             delay(longPressTimeoutMs)
                             longPressFired = true
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            // Trigger smooth radial pulse + soft glow
-                            pulseProgress.snapTo(0.12f)
-                            pulseAlpha.snapTo(0.9f)
-                            launch {
-                                pulseProgress.animateTo(
-                                    targetValue = 1.1f,
-                                    animationSpec = tween(durationMillis = 420)
-                                )
-                            }
-                            launch {
-                                pulseAlpha.animateTo(
-                                    targetValue = 0f,
-                                    animationSpec = tween(durationMillis = 420)
-                                )
-                            }
+                            triggerPulse()
                             currentOnLongClick?.invoke()
                         }
                     } else {
